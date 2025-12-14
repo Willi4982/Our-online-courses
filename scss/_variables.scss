@@ -1,0 +1,55 @@
+// SCSS Variables
+$font-family-primary: 'Lato', sans-serif;
+$font-size-base: 16px;
+
+// Breakpoints
+$breakpoint-mobile: 480px;
+$breakpoint-tablet: 640px;
+$breakpoint-desktop: 768px;
+$breakpoint-large: 1024px;
+$breakpoint-xl: 1260px;
+$breakpoint-xxl: 1920px;
+
+// Viewport ranges for clamp calculations
+$viewport-min: 320px;
+$viewport-max: 1920px;
+
+// Colors (SCSS variables for use in SCSS code)
+$color-text-primary: #1e212c;
+$color-text-secondary: #424551;
+$color-text-muted: #787a80;
+$color-text-placeholder: #9a9ca5;
+$color-price: #ff4242;
+$color-active: #ff3f3a;
+$color-border: #e5e8ed;
+$color-input-border: #d7dadd;
+$color-white: #ffffff;
+$color-decorative: #FFF4DE;
+$color-dots: #FFD84D;
+
+// Badge colors
+$color-badge-marketing: #03cea4;
+$color-badge-management: #5a87fc;
+$color-badge-hr: #f89828;
+$color-badge-design: #f52f6e;
+$color-badge-development: #7772f1;
+
+// CSS Custom Properties (for runtime use)
+:root {
+  --color-text-primary: #{$color-text-primary};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-muted: #{$color-text-muted};
+  --color-text-placeholder: #{$color-text-placeholder};
+  --color-price: #{$color-price};
+  --color-active: #{$color-active};
+  --color-border: #{$color-border};
+  --color-input-border: #{$color-input-border};
+  --color-white: #{$color-white};
+  
+  // Badge colors
+  --color-badge-marketing: #{$color-badge-marketing};
+  --color-badge-management: #{$color-badge-management};
+  --color-badge-hr: #{$color-badge-hr};
+  --color-badge-design: #{$color-badge-design};
+  --color-badge-development: #{$color-badge-development};
+}

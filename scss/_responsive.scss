@@ -1,0 +1,34 @@
+@use 'mixins' as *;
+
+// Responsive adjustments for mobile
+@include respond-to(desktop) {
+  .courses__controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .tabs {
+    justify-content: center;
+    order: 2;
+  }
+  
+  .search {
+    width: 100%;
+    order: 1;
+  }
+}
+
+@include respond-to(mobile) {
+  .tabs__item {
+    padding: 8px 12px;
+    flex: 0 0 auto;
+  }
+  
+  .tabs__text {
+    font-size: 13px;
+  }
+  
+  .card__title {
+    min-height: auto;
+  }
+}

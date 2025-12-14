@@ -1,0 +1,77 @@
+@use 'sass:math';
+@use 'variables' as *;
+
+// Function to calculate fluid value at specific viewport width
+@function calculate-fluid-value($min-size, $max-size, $viewport, $min-viewport: $viewport-min, $max-viewport: $viewport-max) {
+  $range: $max-viewport - $min-viewport;
+  $size-range: $max-size - $min-size;
+  $progress: math.div($viewport - $min-viewport, $range);
+  @return $min-size + ($size-range * $progress);
+}
+
+// Mixin for fluid sizes using media queries instead of clamp() for better Firefox support
+// Especially important for gap and padding properties
+@mixin fluid-size($property, $min-size, $max-size, $min-viewport: $viewport-min, $max-viewport: $viewport-max) {
+  // Base value (minimum) - for screens 320px and below
+  #{$property}: $min-size;
+  
+  // Mobile (480px)
+  @media (min-width: $breakpoint-mobile) {
+    #{$property}: calculate-fluid-value($min-size, $max-size, $breakpoint-mobile, $min-viewport, $max-viewport);
+  }
+  
+  // Tablet (640px)
+  @media (min-width: $breakpoint-tablet) {
+    #{$property}: calculate-fluid-value($min-size, $max-size, $breakpoint-tablet, $min-viewport, $max-viewport);
+  }
+  
+  // Desktop (768px)
+  @media (min-width: $breakpoint-desktop) {
+    #{$property}: calculate-fluid-value($min-size, $max-size, $breakpoint-desktop, $min-viewport, $max-viewport);
+  }
+  
+  // Large (1024px)
+  @media (min-width: $breakpoint-large) {
+    #{$property}: calculate-fluid-value($min-size, $max-size, $breakpoint-large, $min-viewport, $max-viewport);
+  }
+  
+  // XL (1260px)
+  @media (min-width: $breakpoint-xl) {
+    #{$property}: calculate-fluid-value($min-size, $max-size, $breakpoint-xl, $min-viewport, $max-viewport);
+  }
+  
+  // Maximum value at max viewport (1920px and above)
+  @media (min-width: $max-viewport) {
+    #{$property}: $max-size;
+  }
+}
+
+// Mixin for transitions
+@mixin transition($properties...) {
+  transition: $properties;
+}
+
+// Mixin for media queries
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: $breakpoint-mobile) {
+      @content;
+    }
+  } @else if $breakpoint == tablet {
+    @media (max-width: $breakpoint-tablet) {
+      @content;
+    }
+  } @else if $breakpoint == desktop {
+    @media (max-width: $breakpoint-desktop) {
+      @content;
+    }
+  } @else if $breakpoint == large {
+    @media (max-width: $breakpoint-large) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) {
+      @content;
+    }
+  }
+}

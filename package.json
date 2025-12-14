@@ -1,0 +1,12 @@
+{
+    "name": "front-hight-figma",
+    "version": "1.0.0",
+    "description": "Online Courses Catalog",
+    "scripts": {
+      "build": "sass scss/main.scss styles/main.css --style compressed",
+      "dev": "sass scss/main.scss styles/main.css --watch"
+    },
+    "devDependencies": {
+      "sass": "^1.69.0"
+    }
+  }

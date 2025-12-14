@@ -1,0 +1,75 @@
+@use 'variables' as *;
+
+// Decorative Elements
+.decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+// Dots pattern - top right
+.decorations__dots {
+  position: absolute;
+  top: 190px;
+  right: -45px;
+  width: 143px;
+  height: 105px;
+  transform: rotate(60deg);
+  transform-origin: top right;
+  opacity: 0.6;
+}
+
+// Semicircles - left side
+.decorations__semicircles {
+  position: absolute;
+  left: 56px;
+  top: 637px;
+  display: flex;
+  gap: 10px;
+}
+
+.decorations__semicircle {
+  width: 21px;
+  height: 44px;
+  background-color: $color-decorative;
+  border-radius: 0 44px 44px 0;
+}
+
+// Right angles - bottom right
+.decorations__angles {
+  position: absolute;
+  right: 85px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0;
+  width: 30px;
+  transform: rotate(45deg);
+}
+
+.decorations__angle {
+  width: 28px;
+  height: 28px;
+  border-right: 10px solid $color-decorative;
+  border-top: 10px solid $color-decorative;
+  transform: rotate(-45deg);
+  transform-origin: center;
+
+  &:nth-child(2) {
+    margin-left: 19px;
+  }
+
+  &:nth-child(3) {
+    margin-left: 38px;
+  }
+
+  &:nth-child(4) {
+    margin-left: 57px;
+  }
+}

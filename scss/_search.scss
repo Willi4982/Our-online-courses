@@ -1,0 +1,41 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Search
+.search {
+  position: relative;
+  @include fluid-size(width, 260px, 315px);
+}
+
+.search__input {
+  width: 100%;
+  @include fluid-size(height, 38px, 44px);
+  padding-top: 0;
+  padding-bottom: 0;
+  @include fluid-size(padding-right, 36px, 44px);
+  @include fluid-size(padding-left, 14px, 16px);
+  border: 1px solid var(--color-input-border);
+  border-radius: 4px;
+  font-family: $font-family-primary;
+  @include fluid-size(font-size, 13px, 14px);
+  color: var(--color-text-primary);
+  background: var(--color-white);
+  outline: none;
+  @include transition(border-color 0.2s ease);
+
+  &::placeholder {
+    color: var(--color-text-placeholder);
+  }
+
+  &:focus {
+    border-color: var(--color-active);
+  }
+}
+
+.search__icon {
+  position: absolute;
+  @include fluid-size(right, 12px, 16px);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
